@@ -114,7 +114,7 @@ def calc_geoloc_bias(D, atc_shift_csv_file=None, atc_shift_table=None,
         xy1=np.array(pyproj.proj.Proj(EPSG)(lonlat[:,0], lonlat[:,1])).T
         N_hat = (xy1[:,0]-D.x) + 1j*(xy1[:,1]-D.y)
         N_hat /= np.abs(N_hat)
-        x_hat = np.exp(-1j*D.seg_azimuth)*N_hat
+        x_hat = np.exp(-1j*D.seg_azimuth*np.pi/180.0)*N_hat
         y_hat = 1j*x_hat
         D.x -= (d_atc['x_bias']*np.real(x_hat) + d_atc['y_bias'] * np.real(y_hat))
         D.y -= (d_atc['x_bias']*np.imag(x_hat) + d_atc['y_bias'] * np.imag(y_hat))
